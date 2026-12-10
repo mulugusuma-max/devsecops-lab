@@ -1,0 +1,17 @@
+- Nikto v2.1.5
+---------------------------------------------------------------------------
++ Target IP:          127.0.0.1
++ Target Hostname:    localhost
++ Target Port:        8080
++ Start Time:         2026-12-10 12:40:51 (GMT5.5)
+---------------------------------------------------------------------------
++ Server: nginx
++ Uncommon header 'content-security-policy' found, with contents: default-src 'self';
++ Uncommon header 'x-frame-options' found, with contents: DENY
++ Uncommon header 'x-content-type-options' found, with contents: nosniff
++ Uncommon header 'referrer-policy' found, with contents: no-referrer
++ No CGI Directories found (use '-C all' to force check all possible dirs)
++ 6544 items checked: 0 error(s) and 4 item(s) reported on remote host
++ End Time:           2026-12-10 12:40:56 (GMT5.5) (5 seconds)
+---------------------------------------------------------------------------
++ 1 host(s) tested
