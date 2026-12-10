@@ -1,4 +1,4 @@
-name: DevSecOps Security Pipeline
+name: DevSecOps Shift-Left Security Pipeline
 
 on:
   push:
@@ -7,40 +7,30 @@ on:
     branches: [ "main" ]
 
 jobs:
-  security-gates:
-    name: Automated Security Scanning
+  security-scans:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Checkout Repository
+      - name: Checkout Source Code
         uses: actions/checkout@v4
 
-      # Stage 1: Secret & SCA Scan
-      - name: Trivy Secret & Dependency Scan (FS)
-        uses: aquasecurity/trivy-action@0.28.0
+      - name: Run Trivy Secret & Vulnerability Scan
+        uses: aquasecurity/trivy-action@master
         with:
           scan-type: 'fs'
           scan-ref: '.'
           scanners: 'vuln,secret'
           severity: 'CRITICAL,HIGH'
           exit-code: '1'
-          format: 'table'
 
-      # Stage 2: IaC Misconfiguration Scan
-      - name: Trivy IaC Misconfiguration Scan (Terraform)
-        uses: aquasecurity/trivy-action@0.28.0
+      - name: Run Trivy IaC Misconfiguration Scan
+        uses: aquasecurity/trivy-action@master
         with:
           scan-type: 'config'
           scan-ref: './04-iac-security'
           severity: 'CRITICAL,HIGH'
           exit-code: '1'
-          format: 'table'
 
-      # Stage 3: SAST Code Scan
-      - name: Semgrep SAST Scan
+      - name: Run Semgrep SAST Scan
         uses: returntocorp/semgrep-action@v1
         with:
-          config: >-
-            p/security-audit
-        env:
-          SEMGREP_SEND_METRICS: off
+          config: p/security-audit
